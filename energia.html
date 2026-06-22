@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galp + NOS | Eletricidade & Net Combinada</title>
+    <meta name="description" content="Simule a sua poupança na eletricidade com a Galp. Junte a Fibra da NOS para acumular descontos diretos na fatura de energia e telecomunicações.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=1.6">
+    <link rel="stylesheet" href="css/energia.css?v=1.6">
+    <script src="js/auto-update.js?v=1.6"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="assets/images/logo_nos.png" alt="NOS" class="logo-img nos-logo">
+            <span class="logo-divider">|</span>
+            <img src="assets/images/logo_securitas.png" alt="Securitas" class="logo-img sec-logo">
+        </div>
+        <ul class="nav-links">
+            <li><a href="combina.html" class="nav-link nav-link--telecom">📡 Telecomunicações</a></li>
+            <li><a href="energia.html" class="nav-link nav-link--energy nav-link--active">⚡ Energia-Gás</a></li>
+            <li><a href="index.html" class="nav-link nav-link--alarm">🔒 Alarmes</a></li>
+        </ul>
+        <a href="index.html#packages" class="nav-btn">Ver Pacotes</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="energy-hero" style="background-image: linear-gradient(to right, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0.5)), url('assets/images/secure_family.png');">
+        <div class="energy-hero-content">
+            <div class="brand-logos">
+                <img src="assets/images/logo_galp.svg" alt="Galp Logo" class="brand-logo-img">
+                <span class="divider">+</span>
+                <img src="assets/images/logo_nos_brand.svg" alt="NOS Logo" class="brand-logo-img">
+            </div>
+            <h1>A Eletricidade mais barata da Galp junta-se à Fibra da <span>NOS</span>.</h1>
+            <p>
+                Mude para a **tarifa de energia mais económica** de Portugal e adicione a Internet Fibra da NOS para desbloquear descontos exclusivos e diretos de **15% na fatura de eletricidade** e faturas de telemóvel/internet mais baratas.
+            </p>
+            <a href="#simulator-section" class="simulation-cta-btn" style="text-decoration: none; display: inline-block;">Simular Poupança</a>
+        </div>
+    </section>
+
+    <!-- Simulator Section Header -->
+    <div class="promo-cards-header" id="simulator-section" style="margin-top: 60px; margin-bottom: 20px;">
+        <h2>Simulador de Fatura & Comparador</h2>
+        <p>Preencha os dados do seu consumo médio de eletricidade e verifique o preço comparado com as restantes operadoras do mercado.</p>
+    </div>
+
+    <!-- Simulator Grid Layout -->
+    <section class="energy-simulator-layout">
+        
+        <!-- Left: Config Panel -->
+        <div class="energy-config-panel">
+            <h3>1. Configure o seu Consumo</h3>
+            
+            <!-- Consumption Slider -->
+            <div class="slider-group">
+                <div class="slider-header">
+                    <span class="slider-label">Consumo Mensal Estimado</span>
+                    <span class="slider-value" id="val-consumption">250 kWh</span>
+                </div>
+                <div class="slider-input-container">
+                    <input type="range" id="range-consumption" min="50" max="800" step="10" value="250" class="custom-range">
+                </div>
+                <div class="slider-limits">
+                    <span>50 kWh (Reduzido)</span>
+                    <span>800 kWh (Elevado)</span>
+                </div>
+            </div>
+
+            <!-- Contracted Power -->
+            <div class="power-selector">
+                <label>Potência Contratada</label>
+                <div class="power-grid">
+                    <button class="power-btn active" data-kva="3.45">3.45 kVA</button>
+                    <button class="power-btn" data-kva="4.60">4.60 kVA</button>
+                    <button class="power-btn" data-kva="5.75">5.75 kVA</button>
+                    <button class="power-btn" data-kva="6.90">6.90 kVA</button>
+                </div>
+            </div>
+
+            <!-- NOS Integration Toggle -->
+            <div class="combo-toggle-card" onclick="document.getElementById('chk-nos-combo').click(); event.stopPropagation();">
+                <div class="combo-toggle-info">
+                    <div class="combo-toggle-title">
+                        <span>Associar Internet Fibra NOS</span>
+                        <span class="combo-toggle-badge">Desconto Extra</span>
+                    </div>
+                    <span class="combo-toggle-desc">Ative esta opção para aplicar 15% de desconto imediato na fatura de eletricidade da Galp e benefícios adicionais.</span>
+                </div>
+                <div class="switch">
+                    <input type="checkbox" id="chk-nos-combo" onchange="event.stopPropagation();">
+                    <span class="slider-switch"></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Comparison List -->
+        <div class="comparison-panel">
+            <div class="comparison-header">
+                <h3>Comparativo de Tarifários Base</h3>
+                <p>Simulação baseada nas tarifas oficiais sem campanhas temporárias adicionais.</p>
+            </div>
+
+            <!-- Dynamic Comparison List -->
+            <div class="operator-list" id="operators-comparison-list">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Savings Summary Callout -->
+            <div class="savings-callout">
+                <div class="savings-callout-icon">💡</div>
+                <div class="savings-callout-text">
+                    <h4>Resumo da Poupança</h4>
+                    <p id="savings-summary-text">A carregar dados de simulação...</p>
+                </div>
+            </div>
+
+            <!-- CTA button -->
+            <button class="simulation-cta-btn" onclick="openEnergyModal()">Quero Aderir com esta Poupança</button>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo-container">
+                    <img src="assets/images/logo_nos_securitas.png" alt="NOS Securitas" class="logo-img">
+                </div>
+                <p style="margin-top:15px;">A parceria líder em segurança inteligente e energia.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contactos</h4>
+                <p>+351 932 222 591</p>
+                <p>duvall.jessen@parceiros.nos.pt</p>
+            </div>
+            <div class="footer-col">
+                <h4>Legal & Campanha</h4>
+                <a href="politica-de-privacidade.html">Política de Privacidade</a>
+                <a href="combina.html">🎁 Parceria Combina (Simulador)</a>
+                <a href="energia.html" style="color: var(--galp-orange); font-weight: 600;">⚡ Parceria Galp + Net</a>
+                <a href="portal.html" style="color: var(--nos-cyan); margin-top: 15px;">🔒 Área de Comerciais</a>
+            </div>
+            <div class="footer-col badges">
+                <img src="assets/images/badge_alarme.png" alt="Alarme Inteligente" style="height: 100px; object-fit: contain;">
+                <span>🔒 SSL Secure</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lead Modal -->
+    <div id="energy-checkout-modal" class="modal">
+        <div class="modal-content" style="max-width:600px;">
+            <span class="close-btn" onclick="closeEnergyModal()">&times;</span>
+            <div class="lead-form">
+                <h3 style="text-align:center; font-size:1.8rem; margin-bottom:10px; color:var(--white);">Poupar com Galp + NOS</h3>
+                <p style="text-align:center; color:var(--text); font-size:0.9rem; margin-bottom:25px;">Preencha os seus dados abaixo para validarmos a sua elegibilidade aos descontos da parceria.</p>
+                
+                <form id="energy-lead-form" onsubmit="submitEnergyForm(event)">
+                    <div class="form-group">
+                        <label>Nome Completo</label>
+                        <input type="text" id="customer-name" name="name" required placeholder="Ex: Maria Santos">
+                    </div>
+                    <div class="form-group">
+                        <label>Telemóvel</label>
+                        <input type="tel" id="customer-phone" name="phone" required placeholder="Ex: 910 123 456">
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="customer-email" name="email" required placeholder="Ex: maria.santos@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Morada de Fornecimento / Instalação</label>
+                        <input type="text" id="customer-address" name="address" required placeholder="Ex: Avenida da República, 45, 3º Dto">
+                    </div>
+
+                    <!-- Services inside Modal -->
+                    <div class="modal-services-selector" style="margin-top:20px;">
+                        <p style="color:var(--white); font-weight:600; font-size:0.9rem; margin-bottom:10px;">Serviços a Simular/Aderir:</p>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                            <label class="energy-chk-label">
+                                <input type="checkbox" id="lead-galp-energy" checked> Eletricidade Galp
+                            </label>
+                            <label class="energy-chk-label">
+                                <input type="checkbox" id="lead-nos-internet"> Internet Fibra NOS
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" style="background:var(--galp-gradient); color:var(--dark); font-size:1.1rem; font-weight:800; padding:15px; margin-top:25px; border:none; border-radius:8px; width:100%;">Confirmar Adesão & Poupança</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content" style="max-width: 450px; text-align: center;">
+            <div class="success-icon" style="color:var(--galp-orange);">✅</div>
+            <h3 style="color: var(--white); margin-bottom: 15px; font-size: 1.8rem;">Simulação Concluída!</h3>
+            <p style="color: var(--text); margin-bottom: 25px;">A nossa equipa comercial entrará em contacto consigo nas próximas 24 horas para efetivar a sua migração de serviços e aplicar os novos descontos.</p>
+            <button class="checkout-btn" style="width: 100%; background: var(--galp-orange); color: var(--dark); font-weight:800; border:none;" onclick="closeSuccessModal()">Fechar Janela</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/energia.js?v=1.6"></script>
+</body>
+</html>

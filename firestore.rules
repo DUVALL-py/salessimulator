@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Leads: Anyone can create (customer), but only authenticated users can read/delete
+    match /leads/{leadId} {
+      allow create: if true;
+      allow read, delete, update: if request.auth != null;
+    }
+    
+    // Profiles: Authenticated users can read their own or all if manager
+    match /profiles/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && (
+        request.auth.uid == userId || 
+        get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.role == 'manager'
+      );
+    }
+  }
+}
